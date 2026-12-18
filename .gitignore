@@ -1,0 +1,20 @@
+.env
+__pycache__/
+*.pyc
+.vscode
+.claude/
+
+# The contracts are confidential. Neither the inputs nor anything derived from
+# them is committed: the tables, the report and the model transcripts all carry
+# contract text or file names.
+#
+#   Contract Templates for AI Project/   the templates
+#   Redacted V2/                         the anonymised drafts
+#   output/                              everything the pipeline writes
+#   filename_tokens.local.txt            file-name tokens that belong to the data
+/Contract Templates for AI Project/
+/Redacted V2/
+/output/
+*.local.txt
+*.docx
+*.dotx

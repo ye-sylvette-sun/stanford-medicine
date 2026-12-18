@@ -1,0 +1,10 @@
+# No end-of-line conversion, on any platform.
+#
+# The run manifests hash the prompts, the Dockerfile, the lock and the code, and
+# docker/isolation.py is baked into the image. A checkout with core.autocrlf=true
+# would rewrite line endings and change those hashes, so the same commit would not
+# be the same experiment on another machine.
+#
+# `-text` disables the conversion in both directions, whatever the user's
+# core.autocrlf says.
+* -text
