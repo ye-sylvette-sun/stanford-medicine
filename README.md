@@ -47,7 +47,8 @@ src/
   step5b_amendments.py    5b. what each amendment provision and change did                    (AI)
   container.py            the only code that starts a model: container, credential, logs, manifest
   step7_report.py         7.  the report page and the tables of what the model judged         (no model)
-  run_all.py              steps 1 to 4b and 7
+  step8_review.py         8.  a simple page and a spreadsheet for a person to review          (no model)
+  run_all.py              steps 1 to 4b, 7 and 8
 
 prompts/<step>/           system_prompt.md and task_prompt.md of steps 5, 6 and 5b
                           (direction/, taxonomy/, amendments/)
@@ -62,15 +63,16 @@ docker/
 
 ## Run
 
-Requirements: Python 3.13 and `pip install -r requirements.txt` (only `lxml`). Steps 5,
-5b and 6 also need Docker, the image, and a Claude Code subscription token.
+Requirements: Python 3.13 and `pip install -r requirements.txt` (`lxml`, `openpyxl`).
+Steps 5, 5b and 6 also need Docker, the image, and a Claude Code subscription token.
 
 ```
-python src/run_all.py                # steps 1 to 4b and the report; about one minute
+python src/run_all.py                # steps 1 to 4b, the report and the review page; about one minute
 python src/step5_direction.py        # AI: one clean session per negotiation; finished ones are kept
 python src/step6_taxonomy.py         # AI: one clean session, a taxonomy of kinds of change
 python src/step5b_amendments.py      # AI: one clean session per amendment; finished ones are kept
 python src/step7_report.py           # rebuild the page and the judged tables
+python src/step8_review.py           # rebuild the review page and the spreadsheet
 ```
 
 Every step can be run on its own; each reads the previous step's output.
@@ -93,6 +95,8 @@ never reaches a session.
 | Where | Content |
 |---|---|
 | `report.html` | The result as one page: the template as a heat-map, the counts per clause, the changes behind them, the model's readings. Self-contained, opens from disk. |
+| `review.html` | The page for a person checking the model: each negotiation built on a template, its drafts, every change from one draft to the next with the differences highlighted, and beside each change the model's reading (real or not, which side is better off, kind of change). A few summary tables on top. |
+| `files_and_templates.xlsx` | Every negotiation with its template (or "no template"), and every file with its negotiation and draft number. |
 | `tables/inventory.csv` | Every file: negotiation, unique draft, order, date and how it was derived, copy of which file, tracked changes and comments left in the file. |
 | `tables/template_match.csv` | Every unique draft against its best and second-best template. |
 | `tables/clause_stats.csv` | One row per template clause: the counts. |

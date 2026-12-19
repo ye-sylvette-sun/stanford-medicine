@@ -1,4 +1,4 @@
-"""Run the rule-based steps in order: 1 to 4b, then the report (7). No step here calls a model.
+"""Run the rule-based steps in order: 1 to 4b, then the report (7) and the review page (8). No step here calls a model.
 
 Steps 5, 5b and 6 are AI-judged and are run on their own, each in clean containers
 (step5_direction.py, step5b_amendments.py, step6_taxonomy.py); the report includes their
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-for name in ("step1_inventory", "step2_template_match", "step3_clauses", "step4_stats", "step4b_amendments", "step7_report"):
+for name in ("step1_inventory", "step2_template_match", "step3_clauses", "step4_stats", "step4b_amendments", "step7_report", "step8_review"):
     print(f"\n== {name}")
     module = importlib.import_module(name)
     if name == "step2_template_match":          # step 1 has just rewritten the lexicon the diff uses
